@@ -20,22 +20,30 @@ const About = () => {
         About Me
       </h2>
 
-      <p className="mt-8 text-center text-gray-400 text-lg">
-        I'm Harish Devireddy, an Automotive Embedded Software Testing Engineer
-        with {experience} of experience, passionate about building reliable,
-        high-quality software systems and intelligent automation solutions.
-        With experience in Clusters, HUD, Displays, Data Connectivity Units
-        (DCU), Amplifiers, Acoustic Sound Design, and Acoustic Vehicle Alerting
-        Systems (AVAS), I contribute to developing robust automotive software
-        solutions.
-      </p>
+    <p className="mt-8 text-center text-gray-400 text-lg">
+  I'm Harish Devireddy, an Automotive Embedded Software Test & Automation Engineer
+  with {experience} of experience building scalable validation frameworks and
+  ensuring compliance across ASPICE SWE.4, SWE.5, and SWE.6. With deep domain
+  expertise in Clusters, HUD, Displays, Data Connectivity Units (DCU),
+  Amplifiers, Acoustic Sound Design, and Acoustic Vehicle Alerting Systems
+  (AVAS), I am passionate about delivering reliable, high-quality automotive
+  software systems.
+</p>
 
-      <p className="mt-8 text-center text-gray-400 text-lg">
-        I thrive on solving complex engineering challenges, improving software
-        reliability, and transforming manual processes into efficient automated
-        workflows through Embedded Systems expertise, software validation,
-        debugging, and Python automation.
-      </p>
+<p className="mt-6 text-center text-gray-400 text-lg">
+  I specialize in CANoe/CAPL test development, Python automation, UDS
+  diagnostics over CAN, and end-to-end CI/CT pipelines using Jenkins and JFrog
+  Artifactory. By integrating LLM prompting, AI plugins, and GitHub Copilot into
+  my daily scripting and root-cause debugging workflows, I have accelerated
+  engineering delivery and reduced manual effort by 40–50%.
+</p>
+
+<p className="mt-6 text-center text-gray-400 text-lg">
+  Beyond hands-on validation, I lead a team of 6 test engineers and bring
+  proven global execution experience—including an onsite assignment in South
+  Korea—driving complex embedded challenges from manual processes into
+  intelligent, automated workflows.
+</p>
     </section>
   );
 };
