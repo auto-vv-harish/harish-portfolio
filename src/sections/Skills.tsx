@@ -8,6 +8,7 @@ const skills = [
   { name: "Requirement Testing", level: 95 },
   { name: "Integration Testing", level: 95 },
   { name: "Black Box Testing", level: 90 },
+  { name: "Diagnosis Testing", level: 85 },
 ];
 
 const Skills = () => {
