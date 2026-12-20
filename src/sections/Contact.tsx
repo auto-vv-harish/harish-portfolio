@@ -1,6 +1,10 @@
 ```tsx
 import emailjs from "@emailjs/browser";
-import { useState, useRef } from "react";
+import {
+  useState,
+  useRef,
+  type FormEvent,
+} from "react";
 import { supabase } from "../services/supabase";
 import toast from "react-hot-toast";
 
@@ -11,35 +15,30 @@ function Contact() {
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // Prevent duplicate submissions
+  // Prevent duplicate form submissions
   const isSubmitting = useRef(false);
 
   // Track last successful submission
   const lastSubmitTimeRef = useRef(0);
 
-  const handleSubmit = async (
-    e: React.FormEvent
-  ) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    // Immediate duplicate submission protection
+    // Prevent multiple simultaneous submissions
     if (isSubmitting.current) {
       return;
     }
 
+    // 30-second cooldown
     const now = Date.now();
 
-    // 30-second cooldown
-    if (
-      now - lastSubmitTimeRef.current < 30000
-    ) {
+    if (now - lastSubmitTimeRef.current < 30000) {
       toast.error(
         "Please wait 30 seconds before sending another message."
       );
       return;
     }
 
-    // Lock submission immediately
     isSubmitting.current = true;
     setLoading(true);
 
@@ -49,55 +48,42 @@ function Contact() {
       const trimmedMobile = mobile.trim();
       const trimmedMessage = message.trim();
 
-      // Name Validation
+      // Name validation
       if (trimmedName.length < 3) {
-        toast.error(
-          "Name must contain at least 3 characters"
-        );
+        toast.error("Name must contain at least 3 characters");
         return;
       }
 
       if (!/^[A-Za-z ]+$/.test(trimmedName)) {
-        toast.error(
-          "Name should contain only letters"
-        );
+        toast.error("Name should contain only letters");
         return;
       }
 
-      // Email Validation
-      const emailRegex =
-        /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      // Email validation
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
       if (!emailRegex.test(trimmedEmail)) {
-        toast.error(
-          "Please enter a valid email address"
-        );
+        toast.error("Please enter a valid email address");
         return;
       }
 
-      // Mobile Validation (Optional)
+      // Mobile validation (optional)
       if (
         trimmedMobile &&
         !/^[0-9]{10}$/.test(trimmedMobile)
       ) {
-        toast.error(
-          "Please enter a valid 10-digit mobile number"
-        );
+        toast.error("Please enter a valid 10-digit mobile number");
         return;
       }
 
-      // Message Validation
+      // Message validation
       if (trimmedMessage.length < 10) {
-        toast.error(
-          "Message must contain at least 10 characters"
-        );
+        toast.error("Message must contain at least 10 characters");
         return;
       }
 
       if (trimmedMessage.length > 1000) {
-        toast.error(
-          "Message is too long"
-        );
+        toast.error("Message is too long");
         return;
       }
 
@@ -118,7 +104,7 @@ function Contact() {
         return;
       }
 
-      // 1. Notification Email to Harish
+      // 1. Send notification email to Harish
       await emailjs.send(
         "service_uwom8pf",
         "template_s7wr9sf",
@@ -131,7 +117,7 @@ function Contact() {
         "nrmsOgj76QPY_0kAP"
       );
 
-      // 2. Auto Reply Email to Visitor
+      // 2. Send ONE auto-reply email to visitor
       await emailjs.send(
         "service_uwom8pf",
         "template_xmvngom",
@@ -142,12 +128,10 @@ function Contact() {
         "nrmsOgj76QPY_0kAP"
       );
 
-      // Successful submission
+      // Update successful submission time
       lastSubmitTimeRef.current = Date.now();
 
-      toast.success(
-        "Message sent successfully!"
-      );
+      toast.success("Message sent successfully!");
 
       // Clear form
       setName("");
@@ -155,16 +139,15 @@ function Contact() {
       setMobile("");
       setMessage("");
 
-    } catch (emailError: any) {
-      console.error(
-        "Contact submission error:",
-        emailError
-      );
+    } catch (error: unknown) {
+      console.error("Contact submission error:", error);
 
-      toast.error(
-        emailError?.text ||
-          "Something went wrong. Please try again."
-      );
+      const errorMessage =
+        error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again.";
+
+      toast.error(errorMessage);
 
     } finally {
       setLoading(false);
@@ -197,9 +180,7 @@ function Contact() {
           minLength={3}
           maxLength={50}
           value={name}
-          onChange={(e) =>
-            setName(e.target.value)
-          }
+          onChange={(e) => setName(e.target.value)}
           required
           className="w-full p-4 rounded-lg bg-white/5 border border-white/10"
         />
@@ -208,9 +189,7 @@ function Contact() {
           type="email"
           placeholder="Your Email"
           value={email}
-          onChange={(e) =>
-            setEmail(e.target.value)
-          }
+          onChange={(e) => setEmail(e.target.value)}
           required
           className="w-full p-4 rounded-lg bg-white/5 border border-white/10"
         />
@@ -220,9 +199,7 @@ function Contact() {
           placeholder="Mobile Number (Optional)"
           value={mobile}
           onChange={(e) =>
-            setMobile(
-              e.target.value.replace(/\D/g, "")
-            )
+            setMobile(e.target.value.replace(/\D/g, ""))
           }
           maxLength={10}
           className="w-full p-4 rounded-lg bg-white/5 border border-white/10"
@@ -234,9 +211,7 @@ function Contact() {
           minLength={10}
           maxLength={1000}
           value={message}
-          onChange={(e) =>
-            setMessage(e.target.value)
-          }
+          onChange={(e) => setMessage(e.target.value)}
           required
           className="w-full p-4 rounded-lg bg-white/5 border border-white/10"
         />
@@ -251,9 +226,7 @@ function Contact() {
           }
           className="bg-cyan-500 px-6 py-3 rounded-lg hover:bg-cyan-400 transition disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          {loading
-            ? "Sending..."
-            : "Send Message"}
+          {loading ? "Sending..." : "Send Message"}
         </button>
       </form>
     </section>
