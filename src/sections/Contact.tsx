@@ -1,4 +1,3 @@
-```tsx
 import emailjs from "@emailjs/browser";
 import {
   useState,
@@ -234,4 +233,3 @@ function Contact() {
 }
 
 export default Contact;
-```
