@@ -1,6 +1,6 @@
 import { TypeAnimation } from "react-type-animation";
 import { FaLinkedin, FaGithub } from "react-icons/fa";
-import profilePic from "../assets/profile.png";
+import profilePic from "../assets/profile.jpeg";
 import { useState, useEffect } from "react";
 import { trackVisitor } from "../lib/viewCounter";
 import AdminLogin from "./AdminLogin";
